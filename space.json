@@ -1,8 +1,0 @@
-{
-  "description": "A personal book logger for tracking books read, currently reading and want to read, with cover images and page progress.",
-  "entry": "client/dist/index.html",
-  "name": "Book Logger",
-  "platformVersion": 33,
-  "runtime": "typescript",
-  "slug": "book-logger"
-}
