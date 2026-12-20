@@ -1,0 +1,166 @@
+/* Fonts load from index.html <link> tags (parallel with the bundle).
+   An @import here would block first paint until Google Fonts replies. */
+@import "tailwindcss";
+@import "tailwindcss-safe-area";
+
+@theme {
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+  --text-sm: 14px;
+  --text-sm--line-height: 20px;
+  --text-base: 16px;
+  --text-base--line-height: 24px;
+  --text-lg: 18px;
+  --text-lg--line-height: 28px;
+  --text-xl: 20px;
+  --text-xl--line-height: 28px;
+  --text-2xl: 24px;
+  --text-2xl--line-height: 32px;
+  --text-3xl: 30px;
+  --text-3xl--line-height: 36px;
+  --text-4xl: 36px;
+  --text-4xl--line-height: 40px;
+  --text-5xl: 48px;
+  --text-5xl--line-height: 52px;
+  --font-sans: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+}
+
+:root {
+  color-scheme: light;
+  /* Warm cream paper, deep forest green, burnt orange. */
+  --bg: #f5eedd;
+  --surface: #fffdf6;
+  --surface-2: #ecdfc6;
+  --text: #26302a;
+  --dim: #625c4d;
+  --border: #e0d2b4;
+  --accent: #b4531d;
+  --on-accent: #fff7ec;
+  --brass: #9a6b14;
+  --clay: #a84e1c;
+  --shelf: #1f3d2b;
+  --radius: 14px;
+  --space-surface: var(--surface);
+  --space-surface-alt: var(--surface);
+  --space-muted: var(--dim);
+  --space-border: var(--border);
+  --space-accent: var(--accent);
+}
+
+/* Dark palette: follows the system by default, or the in-app toggle.
+   data-theme="light" forces light even on a dark system, and
+   data-theme="dark" forces dark even on a light system. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    /* The same library after dark: green-charcoal, warm cream type. */
+    --bg: #131a15;
+    --surface: #1e2821;
+    --surface-2: #2a362d;
+    --text: #f0ead9;
+    --dim: #b8b09c;
+    --border: #36443a;
+    --accent: #d97b3f;
+    --on-accent: #2a1503;
+    --brass: #d9a94f;
+    --clay: #e59a6d;
+    --shelf: #2e4f3a;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #131a15;
+  --surface: #1e2821;
+  --surface-2: #2a362d;
+  --text: #f0ead9;
+  --dim: #b8b09c;
+  --border: #36443a;
+  --accent: #d97b3f;
+  --on-accent: #2a1503;
+  --brass: #d9a94f;
+  --clay: #e59a6d;
+  --shelf: #2e4f3a;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    /* A whisper of paper grain over the cream. */
+    background-image: radial-gradient(rgba(122, 94, 52, 0.055) 1px, transparent 1.4px);
+    background-size: 22px 22px;
+  }
+
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) {
+    min-height: 2.25rem;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: rgba(180, 83, 29, 0.28);
+  }
+}
+
+.book-cover {
+  box-shadow:
+    inset 4px 0 8px rgba(0, 0, 0, 0.28),
+    0 12px 24px rgba(62, 42, 18, 0.28);
+}
+
+/* Soft warm shadow for cards sitting on the cream. */
+.card-soft {
+  box-shadow:
+    0 1px 2px rgba(84, 62, 28, 0.06),
+    0 14px 34px rgba(84, 62, 28, 0.10);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .card-soft {
+    box-shadow:
+      0 1px 2px rgba(0, 0, 0, 0.35),
+      0 14px 34px rgba(0, 0, 0, 0.35);
+  }
+}
+
+:root[data-theme="dark"] .card-soft {
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.35),
+    0 14px 34px rgba(0, 0, 0, 0.35);
+}
+
+/* The deep forest green hero tile, lit warmly from the top corner. */
+.year-tile {
+  background:
+    radial-gradient(130% 95% at 88% -10%, rgba(217, 169, 79, 0.22), transparent 55%),
+    radial-gradient(90% 70% at 0% 110%, rgba(180, 83, 29, 0.16), transparent 60%),
+    linear-gradient(158deg, #27503a 0%, #1e3d2c 52%, #152c20 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(217, 169, 79, 0.38),
+    inset 0 1px 0 rgba(240, 234, 217, 0.14),
+    0 24px 48px rgba(21, 44, 32, 0.38);
+}
+
+.tile-cover {
+  transition: transform 180ms ease;
+}
+
+.tile-cover:hover,
+.tile-cover:focus-visible {
+  transform: translateY(-6px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tile-cover {
+    transition: none;
+  }
+
+  .tile-cover:hover,
+  .tile-cover:focus-visible {
+    transform: none;
+  }
+}
